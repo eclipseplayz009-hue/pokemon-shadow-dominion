@@ -1,0 +1,45 @@
+name: Shadow Dominion Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            binutils-arm-none-eabi \
+            gcc-arm-none-eabi \
+            libpng-dev \
+            git
+
+      - name: Check project
+        run: |
+          echo "Pokémon Shadow Dominion Stage 1"
+          test -f src/shadow_dominion/game_config.h
+          test -f src/shadow_dominion/game_config.c
+          test -f docs/STAGE1_DESIGN.md
+          test -f docs/MOBILE_BUILD.md
+
+      - name: Build
+        run: |
+          make -j2
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pokemon-Shadow-Dominion-Build
+          path: |
+            pokefirered.gba
+            *.gba
