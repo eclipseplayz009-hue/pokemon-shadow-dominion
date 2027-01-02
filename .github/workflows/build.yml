@@ -24,11 +24,12 @@ jobs:
             git \
             unzip
 
-      -       - name: Extract Shadow Dominion package
+      - name: Extract Shadow Dominion package
         run: |
           unzip -o Pokemon-Shadow-Dominion-Stage1-Clean.zip
           mkdir -p include/shadow_dominion
           cp src/shadow_dominion/game_config.h include/shadow_dominion/game_config.h
+
       - name: Build FireRed
         run: |
           make modern -j2
