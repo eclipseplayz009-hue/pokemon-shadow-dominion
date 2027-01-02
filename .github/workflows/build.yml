@@ -24,14 +24,11 @@ jobs:
             git \
             unzip
 
-      - name: Apply Shadow Dominion Stage 1 patch
+      - name: Extract Shadow Dominion package
         run: |
-          test -f Pokemon-Shadow-Dominion-Stage1-PATCH-v3.zip
-          unzip -o Pokemon-Shadow-Dominion-Stage1-PATCH-v3.zip
-          mkdir -p include/shadow_dominion
-          cp src/shadow_dominion/game_config.h include/shadow_dominion/game_config.h
+          unzip -o Pokemon-Shadow-Dominion-Stage1-Clean.zip
 
-      - name: Build modern ROM
+      - name: Build FireRed
         run: |
           make modern -j2
 
